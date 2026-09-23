@@ -360,6 +360,12 @@ subroutine preset_parameters
   particlesource_gauss      = 0.d0
   particlesource_gauss_psin = 0.9d0
   particlesource_gauss_sig  = 0.1d0
+  nbi_mompar_source         = 0.d0
+  nbi_mompar_psin           = 1.d0
+  nbi_mompar_sig            = 0.1d0
+  nbi_mompar_gauss          = 0.d0
+  nbi_mompar_gauss_psin     = 0.9d0
+  nbi_mompar_gauss_sig      = 0.1d0
   neutral_line_source       = 0.d0
   neutral_line_R_start      = 1.d20
   neutral_line_Z_start      = 1.d20

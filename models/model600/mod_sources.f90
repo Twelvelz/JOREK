@@ -113,6 +113,44 @@ end subroutine sources_T
 
 
 
+!> Evaluate the stage-1 prescribed NBI parallel momentum source.
+!! This is a normalized, axisymmetric source for the model600 v_parallel equation.
+subroutine nbi_mompar_profile(xpoint2,xcase2,Z,Z_xpoint,psi,psi_axis,psi_bnd,source)
+use phys_module
+
+implicit none
+
+logical, intent(in)   :: xpoint2
+integer, intent(in)   :: xcase2
+real*8, intent(in)    :: Z
+real*8, intent(in)    :: Z_xpoint(2)
+real*8, intent(in)    :: psi
+real*8, intent(in)    :: psi_axis
+real*8, intent(in)    :: psi_bnd
+real*8, intent(out)   :: source
+
+integer :: i
+real*8  :: psi_n
+
+psi_n = (psi - psi_axis) / (psi_bnd - psi_axis)
+
+if (xpoint2) then
+  if ((Z .lt. Z_xpoint(1)) .and. (psi_n .lt. 1.d0)) then
+    psi_n = 2.d0 - psi_n
+  endif
+endif
+
+source = nbi_mompar_source * (0.5d0 - 0.5d0*tanh((psi_n - nbi_mompar_psin)/nbi_mompar_sig))
+
+do i = 1, 5
+  source = source + nbi_mompar_gauss(i) * &
+           exp(-(psi_n - nbi_mompar_gauss_psin(i))**2 / nbi_mompar_gauss_sig(i)**2)
+end do
+
+end subroutine nbi_mompar_profile
+
+
+
 !> parallel velocity profile which is kept by the // velocity source implemented in element_matrix_fft.f90
 subroutine velocity(xpoint2,xcase2,Z,Z_xpoint,psi,psi_axis,psi_bnd,velocity_profile,dV_dpsi,dV_dz, &
                    dV_dpsi2,dV_dz2,dV_dpsi_dz,dV_dpsi3,dV_dpsi_dz2, dV_dpsi2_dz)

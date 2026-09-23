@@ -54,6 +54,7 @@ integer    :: n_tor_start, n_tor_end, n_tor_local, n_tor_loop
 integer    :: in, im, ij1, ij2, ij3, ij4, ij5, ij6, ij7, ij8, kl1, kl2, kl3, kl4, kl5, kl6, kl7, kl8, ij, kl
 real*8     :: wst, xjac, xjac_s, xjac_t, xjac_x, xjac_y, BigR, r2, phi, delta_phi
 real*8     :: current_source(n_gauss,n_gauss),particle_source(n_gauss,n_gauss),heat_source(n_gauss,n_gauss),heat_source_i(n_gauss,n_gauss),heat_source_e(n_gauss,n_gauss)
+real*8     :: nbi_mompar_g(n_gauss,n_gauss)
 real*8     :: R_axis, Z_axis, psi_axis, psi_bnd, R_xpoint(2), Z_xpoint(2), dj_dpsi, dj_dz, source_pellet, source_volume
 real*8     :: Bgrad_rho_star,  Bgrad_rho,  Bgrad_vpar,  Bgrad_T_star,  Bgrad_Ti, Bgrad_Te, Bgrad_T, BB2
 real*8     :: Bgrad_rho_star_psi, Bgrad_rho_psi, Bgrad_rho_rho, Bgrad_vpar_vpar, Bgrad_vpar_psi,  Bgrad_T_star_psi, Bgrad_Ti_psi, Bgrad_T_psi, Bgrad_Ti_Ti, Bgrad_Te_psi, Bgrad_T_T, Bgrad_Te_Te, BB2_psi
@@ -336,6 +337,7 @@ heat_source_i   = 0.d0
 heat_source_e   = 0.d0
 heat_source     = 0.d0
 V_source        = 0.d0
+nbi_mompar_g    = 0.d0
 dV_dpsi_source  = 0.d0
 dV_dz_source    = 0.d0
 eq_zne          = 0.d0
@@ -467,6 +469,9 @@ do ms=1, n_gauss
       call sources(xpoint2, xcase2, y_g(ms,mt), Z_xpoint, eq_g(1,var_psi,ms,mt),psi_axis,psi_bnd, &
                    particle_source(ms,mt),heat_source(ms,mt))
     end if
+
+    call nbi_mompar_profile(xpoint2, xcase2, y_g(ms,mt), Z_xpoint, eq_g(1,var_psi,ms,mt), &
+                            psi_axis, psi_bnd, nbi_mompar_g(ms,mt))
 
     ! Source of parallel velocity
     if ( ( abs(V_0) .ge. 1.e-12 ) .or. ( num_rot ) ) then
@@ -1745,7 +1750,8 @@ do i=1,n_vertex_max
 
                           ! ------------------------------ from kinetic neutral / impurity coupling --------------------------------------
                            - v * aux_rho0 * vpar0 * BB2 * BigR * (1.d0 - fact_conservative_u)                     * xjac * tstep * factor(var_vpar,11) &
-                           + v * BigR * aux_mom_par0                                                              * xjac * tstep * factor(var_vpar,12)
+                           + v * BigR * aux_mom_par0                                                              * xjac * tstep * factor(var_vpar,12) &
+                           + v * BigR * nbi_mompar_g(ms,mt)                                                        * xjac * tstep * factor(var_vpar,14)
                           ! -------------------------------- end of terms from kinetic coupling ------------------------------------------
  
                     

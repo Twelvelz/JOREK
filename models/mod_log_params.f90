@@ -553,6 +553,12 @@ write(*,'(1x,a)',advance='no') ' USE_DOMM            : '
   write(*,REAL_FMT) 'particlesource_gauss  ', particlesource_gauss
   write(*,REAL_FMT) 'particlesource_gauss_psin', particlesource_gauss_psin
   write(*,REAL_FMT) 'particlesource_gauss_sig ', particlesource_gauss_sig
+  write(*,REAL_FMT) 'nbi_mompar_source     ', nbi_mompar_source
+  write(*,REAL_FMT) 'nbi_mompar_psin       ', nbi_mompar_psin
+  write(*,REAL_FMT) 'nbi_mompar_sig        ', nbi_mompar_sig
+  write(*,REAL_FMT) 'nbi_mompar_gauss      ', nbi_mompar_gauss
+  write(*,REAL_FMT) 'nbi_mompar_gauss_psin ', nbi_mompar_gauss_psin
+  write(*,REAL_FMT) 'nbi_mompar_gauss_sig  ', nbi_mompar_gauss_sig
   write(*,REAL_FMT) 'gamma                 ', gamma
   write(*,REAL_FMT) 'tauIC                 ', tauIC
   write(*,REAL_FMT) 'tauIC_nominal (not input parameter; printed for reference in JOREK units)', tauIC_nominal

@@ -309,6 +309,15 @@ module phys_module
   real*8  :: heatsource_gauss_e_sig(5)     !< Width over which electrons Gaussian source extends
   real*8  :: heatsource_gauss_i_psin(5)    !< Position around which ions Gaussian source is located
   real*8  :: heatsource_gauss_i_sig(5)     !< Width over which ions Gaussian source extends
+
+  !> @name Stage-1 prescribed NBI parallel momentum source for model600
+  !! This is a normalized, axisymmetric source in the parallel momentum equation.
+  real*8  :: nbi_mompar_source             !< Central amplitude of the prescribed parallel momentum source
+  real*8  :: nbi_mompar_psin               !< Normalized flux location where the platform rolls off
+  real*8  :: nbi_mompar_sig                !< Normalized flux width of the platform roll-off
+  real*8  :: nbi_mompar_gauss(5)           !< Additional Gaussian parallel momentum source amplitudes
+  real*8  :: nbi_mompar_gauss_psin(5)      !< Normalized flux locations of Gaussian sources
+  real*8  :: nbi_mompar_gauss_sig(5)       !< Normalized flux widths of Gaussian sources
   real*8  :: constant_imp_source           !< Adds a constant impurity source
   
   !> @name Hyper-resistivity, -viscosity and -diffusivities

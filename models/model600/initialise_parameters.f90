@@ -130,6 +130,8 @@ namelist /in1/  tstep, nstep, tstep_n, nstep_n,                     &
                 heatsource_gauss_i_psin, heatsource_gauss_i_sig,    &
                 heatsource_gauss_e_psin, heatsource_gauss_e_sig,    &
                 particlesource_gauss_psin, particlesource_gauss_sig,&
+                nbi_mompar_source, nbi_mompar_psin, nbi_mompar_sig, &
+                nbi_mompar_gauss, nbi_mompar_gauss_psin, nbi_mompar_gauss_sig, &
                 neutral_line_source,                                &
                 neutral_line_R_start, neutral_line_Z_start,         &
                 neutral_line_R_end,   neutral_line_Z_end,           &
